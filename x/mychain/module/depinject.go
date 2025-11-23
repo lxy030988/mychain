@@ -8,6 +8,7 @@ import (
 	"cosmossdk.io/depinject/appconfig"
 	"github.com/cosmos/cosmos-sdk/codec"
 	authtypes "github.com/cosmos/cosmos-sdk/x/auth/types"
+	bankkeeper "github.com/cosmos/cosmos-sdk/x/bank/keeper"
 
 	"mychain/x/mychain/keeper"
 	"mychain/x/mychain/types"
@@ -34,7 +35,7 @@ type ModuleInputs struct {
 	AddressCodec address.Codec
 
 	AuthKeeper types.AuthKeeper
-	BankKeeper types.BankKeeper
+	BankKeeper bankkeeper.Keeper
 }
 
 type ModuleOutputs struct {

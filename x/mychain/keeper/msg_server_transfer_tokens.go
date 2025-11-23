@@ -26,7 +26,7 @@ func (k msgServer) TransferTokens(ctx context.Context, msg *types.MsgTransferTok
 	coins := sdk.NewCoins(sdk.NewCoin("token", amount))
 
 	// Transfer coins from sender to recipient
-	if err := k.bankKeeper.SendCoinsFromAccountToAccount(ctx, senderAddr, recipientAddr, coins); err != nil {
+	if err := k.bankKeeper.SendCoins(ctx, senderAddr, recipientAddr, coins); err != nil {
 		return nil, errorsmod.Wrap(err, "failed to transfer coins")
 	}
 
