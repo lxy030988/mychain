@@ -28,6 +28,12 @@ func (am AppModule) AutoCLIOptions() *autocliv1.ModuleOptions {
 					RpcMethod: "UpdateParams",
 					Skip:      true, // skipped because authority gated
 				},
+				{
+					RpcMethod:      "MintTokens",
+					Use:            "mint-tokens [amount] [receiver]",
+					Short:          "Send a mint-tokens tx",
+					PositionalArgs: []*autocliv1.PositionalArgDescriptor{{ProtoField: "amount"}, {ProtoField: "receiver"}},
+				},
 				// this line is used by ignite scaffolding # autocli/tx
 			},
 		},
