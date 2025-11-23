@@ -19,6 +19,8 @@ type Keeper struct {
 	// Typically, this should be the x/gov module account.
 	authority []byte
 
+	bankKeeper types.BankKeeper
+
 	Schema collections.Schema
 	Params collections.Item[types.Params]
 }
@@ -28,6 +30,7 @@ func NewKeeper(
 	cdc codec.Codec,
 	addressCodec address.Codec,
 	authority []byte,
+	bankKeeper types.BankKeeper,
 
 ) Keeper {
 	if _, err := addressCodec.BytesToString(authority); err != nil {
@@ -41,6 +44,7 @@ func NewKeeper(
 		cdc:          cdc,
 		addressCodec: addressCodec,
 		authority:    authority,
+		bankKeeper:   bankKeeper,
 
 		Params: collections.NewItem(sb, types.ParamsKey, "params", codec.CollValue[types.Params](cdc)),
 	}
