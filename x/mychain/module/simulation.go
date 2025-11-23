@@ -44,6 +44,21 @@ func (am AppModule) WeightedOperations(simState module.SimulationState) []simtyp
 		weightMsgMintTokens,
 		mychainsimulation.SimulateMsgMintTokens(am.authKeeper, am.bankKeeper, am.keeper, simState.TxConfig),
 	))
+	const (
+		opWeightMsgTransferTokens          = "op_weight_msg_mychain"
+		defaultWeightMsgTransferTokens int = 100
+	)
+
+	var weightMsgTransferTokens int
+	simState.AppParams.GetOrGenerate(opWeightMsgTransferTokens, &weightMsgTransferTokens, nil,
+		func(_ *rand.Rand) {
+			weightMsgTransferTokens = defaultWeightMsgTransferTokens
+		},
+	)
+	operations = append(operations, simulation.NewWeightedOperation(
+		weightMsgTransferTokens,
+		mychainsimulation.SimulateMsgTransferTokens(am.authKeeper, am.bankKeeper, am.keeper, simState.TxConfig),
+	))
 
 	return operations
 }

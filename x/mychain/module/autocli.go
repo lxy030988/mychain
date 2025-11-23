@@ -34,6 +34,12 @@ func (am AppModule) AutoCLIOptions() *autocliv1.ModuleOptions {
 					Short:          "Send a mint-tokens tx",
 					PositionalArgs: []*autocliv1.PositionalArgDescriptor{{ProtoField: "amount"}, {ProtoField: "receiver"}},
 				},
+				{
+					RpcMethod:      "TransferTokens",
+					Use:            "transfer-tokens [amount] [recipient]",
+					Short:          "Send a transfer-tokens tx",
+					PositionalArgs: []*autocliv1.PositionalArgDescriptor{{ProtoField: "amount"}, {ProtoField: "recipient"}},
+				},
 				// this line is used by ignite scaffolding # autocli/tx
 			},
 		},
